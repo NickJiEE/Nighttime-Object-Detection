@@ -1,0 +1,11 @@
+numpy
+opencv-python
+scipy
+scikit-image
+matplotlib
+pandas
+PyYAML
+Pillow
+tqdm
+pytest
+gdown
