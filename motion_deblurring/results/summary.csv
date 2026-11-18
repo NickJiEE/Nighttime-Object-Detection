@@ -1,0 +1,12 @@
+kernel,method,psnr,ssim,psnr_band,psnr_far,psnr_core,ms
+-,Blurred input,24.003,0.433,19.073,26.513,14.427,0.0
+true,RL,25.826,0.421,23.635,26.586,19.302,164.239
+true,Hard-mask RL (wide),24.033,0.413,19.001,26.591,14.427,191.821
+true,Soft-mask RL (wide),26.017,0.419,24.461,26.592,18.957,185.167
+true,Hard-mask RL (narrow),26.346,0.424,25.827,26.591,21.055,198.529
+true,Soft-mask RL (narrow),26.296,0.424,25.678,26.59,20.818,189.627
+perturbed,RL,25.798,0.421,23.66,26.48,20.54,230.023
+perturbed,Hard-mask RL (wide),23.878,0.412,18.643,26.506,14.427,279.342
+perturbed,Soft-mask RL (wide),25.236,0.415,23.522,26.506,13.388,264.08
+perturbed,Hard-mask RL (narrow),25.593,0.421,25.488,26.498,13.366,266.002
+perturbed,Soft-mask RL (narrow),25.808,0.422,25.193,26.494,15.357,277.826

@@ -1,0 +1,9 @@
+numpy
+opencv-python-headless
+scikit-image
+pandas
+matplotlib
+# DeblurGAN-v2 only:
+torch
+pretrainedmodels
+pyyaml
