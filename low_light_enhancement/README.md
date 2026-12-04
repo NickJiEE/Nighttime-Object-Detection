@@ -56,3 +56,7 @@ git -C low_light_enhancement/third_party/LIME-python checkout a5ce883268b97d1dac
 - The Python LIME candidate solves a sparse illumination-refinement system and must be called with `dual=False` (its default is DUAL). Its Sobel/weight/boundary choices and uint8 output require a paper-level fidelity review before reporting it as the experimental baseline. No such fidelity claim is made by the environment check.
 
 This phase installs tools and validates compatibility only. Synthetic checks are not image-quality experiments. LOL-v1 acquisition, real-image inspection, baseline fidelity review, and E0-E5 evaluation remain for subsequent work.
+
+## Detection-oriented enhancement experiment
+
+See [the controlled ablation and usage instructions](docs/DETECTION_ENHANCEMENT.md) for a conservative Zero-DCE blend. It improves on original E5 confidence on the small samples tested, but has not shown consistent gains over raw images. Existing E5 results remain unchanged.
