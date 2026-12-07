@@ -1,0 +1,6 @@
+# Additional dependencies for the existing DeblurGAN-v2 inference wrapper.
+# Install alongside motion_deblurring requirements; preserve the CUDA torch build.
+pretrainedmodels==0.7.4
+torchsummary==1.5.1
+six>=1.17
+pyyaml>=6
