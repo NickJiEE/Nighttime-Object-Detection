@@ -1,5 +1,4 @@
 models/
 results/
-data/
 __pycache__/
 *.pt
