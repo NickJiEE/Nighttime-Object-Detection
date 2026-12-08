@@ -55,8 +55,12 @@ git -C low_light_enhancement/third_party/LIME-python checkout a5ce883268b97d1dac
 - Authors' LIME project: https://sites.google.com/view/xjguo/lime . Its official demo is MATLAB-based; the linked Drive archive was inaccessible through the web tool.
 - The Python LIME candidate solves a sparse illumination-refinement system and must be called with `dual=False` (its default is DUAL). Its Sobel/weight/boundary choices and uint8 output require a paper-level fidelity review before reporting it as the experimental baseline. No such fidelity claim is made by the environment check.
 
-This phase installs tools and validates compatibility only. Synthetic checks are not image-quality experiments. LOL-v1 acquisition, real-image inspection, baseline fidelity review, and E0-E5 evaluation remain for subsequent work.
+Environment checks use synthetic inputs. Completed real-image results are in `results/baselines/`, `results/ablations/`, and [results/collected_lowlight](results/collected_lowlight/README.md). Preserve the baseline metrics and frozen ablation configuration: the evaluation scripts use them.
 
-## Detection-oriented enhancement experiment
+## Collected-data evaluation
 
-See [the controlled ablation and usage instructions](docs/DETECTION_ENHANCEMENT.md) for a conservative Zero-DCE blend. It improves on original E5 confidence on the small samples tested, but has not shown consistent gains over raw images. Existing E5 results remain unchanged.
+Run `.\.venv\Scripts\python.exe low_light_enhancement/scripts/evaluate_collected_pairs.py` from the repository root. The compatibility entry point `evaluate_collected.py` runs the same evaluator. This regenerates E0-E5 outputs and metrics in `results/collected_lowlight/` using the paired images in its `data/` folder.
+
+## Detection-oriented enhancement
+
+[Exporter usage](docs/DETECTION_ENHANCEMENT.md) documents the optional configurable enhancement API. The final [apartment/road comparison](../object_detection/results/collected_apartment_road/README.md) uses the collected E0/E2/E5 outputs, not the exporter's default 25% blend.

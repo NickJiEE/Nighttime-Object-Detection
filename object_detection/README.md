@@ -14,7 +14,7 @@ New-Item -ItemType Directory -Force object_detection/models
 
 The first run downloads the official checkpoint. Use `--device cpu` without a supported GPU. Output must be a new directory. The pinned package was tested with this repo's existing PyTorch 2.11.0+cu128 environment; `environment-lock.txt` records the installed environment. Ultralytics is AGPL-3.0 licensed; see its licensing terms for distribution/commercial use.
 
-The existing LOL images are a software smoke test only. Detection counts and confidence are NOT accuracy. The low-light scripts currently assume 600x400 LOL inputs; exporting restored smartphone images requires adapting that input path separately. Deblur and defog integration is deferred; pass their exported images to this runner when ready.
+The existing LOL images are a software smoke test only. Detection counts and confidence are NOT accuracy. The paired low-light evaluator supports smartphone inputs at a 600-pixel longest edge; the separate enhancement exporter supports native dimensions. Deblur and defog integration is deferred; pass their exported images to this runner when ready.
 
 ## Shared data and annotations
 
@@ -74,6 +74,8 @@ Compare degraded input, each individual method, and the integrated pipeline on t
 - COCO class IDs: https://docs.ultralytics.com/datasets/detect/coco/
 - License: https://www.ultralytics.com/license
 
-## Archived demo outputs
+## Current collected-data results
 
-Earlier `object_detection/results` and the online demo/holdout input folders were moved to `experiments/archive/2026-12-03_prior_tests/`, keeping their former relative paths. For current results use `experiments/contrast_restart/README.md`. The runner and pretrained checkpoint remain in this directory.
+[Apartment and road comparison](results/collected_apartment_road/README.md) contains original/Zero-DCE/E5 confidence scores, annotated images, and settings. The `inputs/` copies are retained because the detection run manifest references their exact paths and hashes.
+
+Earlier online demos and CLAHE/gamma experiments have been removed. Use the current collected-data results for the presentation.
